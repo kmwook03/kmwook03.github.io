@@ -87,6 +87,16 @@
     .project-screenshot { display: block; }
     .project-screenshot img { display: block; width: 100%; height: auto; }
     .project-art-placeholder[hidden], .project-screenshot[hidden] { display: none; }
+    .awards { list-style: none; margin: 0; padding: 0; display: grid; }
+    .award { padding: 18px 0 18px 18px; }
+    .award:first-child { padding-top: 0; }
+    .award + .award { border-top: 1px solid var(--line); }
+    .award:last-child { padding-bottom: 0; }
+    .award-head { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+    .award-head::before { content: ""; position: absolute; left: -16px; top: 12px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); transform: translateY(-50%); }
+    .award-title { color: var(--ink); font-size: 16px; font-weight: 600; letter-spacing: -.025em; line-height: 1.5; overflow-wrap: anywhere; }
+    .award-meta { color: var(--muted); font-size: 13px; }
+    .award-desc { margin: 6px 0 0; color: var(--accent); font-size: 14px; }
     footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--muted); font-size: 11px; }
     .footer-inner { display: flex; justify-content: flex-end; }
     .empty-note { color: var(--muted); font-size: 13px; }
@@ -115,6 +125,7 @@
       .section-head { margin-bottom: 26px; }
       .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
       .project { padding: 28px 0; }
+      .award { padding-block: 14px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -127,6 +138,7 @@
       <a href="#skills">기술 스택</a>
       <a href="#projects">프로젝트</a>
       <a href="#research">연구·논문</a>
+      <a href="#awards">수상경력</a>
     </nav>
   </header>
   <main id="main" class="wrap">
@@ -178,9 +190,13 @@
       <div class="section-head"><h2 id="research-title">연구 및 논문</h2></div>
       <div class="projects" id="publication-list"></div>
     </section>
+    <section class="section" id="awards" aria-labelledby="awards-title">
+      <div class="section-head"><h2 id="awards-title">수상경력</h2></div>
+      <ul class="awards" id="award-list"></ul>
+    </section>
   </main>
   <footer><div class="wrap footer-inner"><a href="#main">맨 위로 ↑</a></div></footer>
-  <noscript><p class="wrap empty-note">기술 스택·프로젝트 및 연구 목록을 보려면 브라우저에서 JavaScript를 활성화해주세요.</p></noscript>
+  <noscript><p class="wrap empty-note">기술 스택·프로젝트·연구 및 수상경력 목록을 보려면 브라우저에서 JavaScript를 활성화해주세요.</p></noscript>
 
   <!-- JSON 값 수정 -> 페이지 전체에 반영 -->
   <!-- photo에는 사진의 data URL 또는 index.html 기준 상대 경로를 입력 -->
@@ -211,8 +227,8 @@
         "category": "Operating System",
         "screenshot": "images/MowkowOS64.png",
         "screenshotAlt": "Mowkow OS 64비트판 실행 화면",
-        "description": "한글 입출력과 GUI를 통해 운영체제의 동작 원리를 학습할 수 있는 교육용 운영체제 머꼬 OS를 개발했습니다. 『OS 구조와 원리』를 기반으로 32비트 커널과 머꼬 인터프리터 실행 환경을 구현하고, 표준 크로스 툴체인과 실제 블록 I/O 구조를 도입해 x86-64와 AArch64 아키텍처로 확장했습니다. 64비트 버전에는 FAT32 파일 시스템, GUI와 다중 콘솔, MicroPython 및 머꼬 실행 환경을 구현했으며, Raspberry Pi 5 에서 구동을 확인했습니다.",
-        "stack": ["C", "Assembly", "QEMU", "MicroPython"],
+        "description": "한글 입출력과 GUI로 운영체제 원리를 학습하는 교육용 운영체제 머꼬 OS를 개발했습니다. 『OS 구조와 원리』 기반 32비트 커널을 x86-64와 Raspberry Pi 5용 AArch64로 확장한 뒤, 프로세스 격리·ELF64 실행, ext2 기반 VFS, lwIP 소켓을 도입해 UNIX-like 구조로 전환했습니다. 다중 콘솔에서 로그인 세션과 파이프·작업 제어를 지원하는 한글 셸을 구현하고, MicroPython·머꼬와 mlibc 기반 BusyBox·GNU nano를 사용자 영역에서 구동했습니다.",
+        "stack": ["C", "Assembly", "QEMU", "MicroPython", "mlibc", "lwIP"],
         "github": "https://github.com/kmwook03/Mowkow-OS-64"
       },
       {
@@ -220,7 +236,7 @@
         "category": "Robotics · Reinforcement Learning",
         "screenshot": "images/so101-pick-place.jpg",
         "screenshotAlt": "SO-101 로봇팔이 초록색 큐브를 목표 지점으로 옮기는 모습을 위와 옆에서 본 MuJoCo 시뮬레이션",
-        "description": "강화학습을 활용해 SO-101 로봇팔이 무작위로 놓인 큐브를 집어 목표 영역에 내려놓는 제어 정책을 개발했습니다. 접근·파지·운반·놓기 단계별로 보상을 설계하고, 카메라 가림과 서보 처짐을 반영한 MuJoCo 환경에서 비대칭 PPO로 정책을 학습했습니다. 학습한 정책을 NVIDIA Jetson에 배포하고 YOLO11 Pose와 ROS 2를 연동해 실제 로봇팔을 제어했습니다. 기본 시뮬레이션에서는 100회 모두, 실물 시험에서는 21회 중 13회 성공했습니다.",
+        "description": "강화학습으로 SO-101 로봇팔이 무작위로 놓인 큐브를 집어 목표 영역에 내려놓는 제어 정책을 개발했습니다. 접근·파지·운반·놓기 단계별 보상을 설계하고, 카메라 가림과 서보 처짐을 반영한 MuJoCo 환경에서 비대칭 PPO로 학습했습니다. 학습한 모델을 NVIDIA Jetson에 배포한 뒤 YOLO11 Pose와 ROS 2를 연동해 실제 로봇팔을 제어했습니다. 그 결과 기본 시뮬레이션에서는 100회 모두, 실물 시험에서는 21회 중 13회 성공했습니다.",
         "stack": ["Python", "PyTorch", "MuJoCo", "YOLO11 Pose", "ROS 2"],
         "github": "https://github.com/kmwook03/SO101_PickPlace_RL",
         "demo": "https://github.com/kmwook03/SO101_PickPlace_RL/blob/master/media/real_v3_ft.gif"
@@ -230,7 +246,7 @@
         "category": "System Software",
         "screenshot": "images/file-edo.png",
         "screenshotAlt": "FILE-EdoTensei로 테스트 디스크 이미지에서 JPEG·PNG·PDF 파일을 복구하고 세 파일의 SHA-256 해시가 원본과 일치하는지 확인한 터미널 출력",
-        "description": "디스크 이미지에서 삭제된 JPEG·PNG·PDF 파일을 복구하는 C++17 기반 포렌식 도구를 개발했습니다. 대용량 이미지를 시그니처마다 반복 탐색하는 비용을 줄이기 위해 Aho–Corasick 알고리즘으로 여러 패턴을 한 번의 순차 스캔에서 찾고, 파일 형식별 구조와 PNG CRC·PDF 교차 참조 정보를 검사해 복구 후보를 검증하도록 구현했습니다. NTFS 메타데이터를 활용해 조각난 파일과 희소 영역을 처리하는 복구 경로를 구현했으며, 손상·잘림·버퍼 경계에 걸친 시그니처를 재현하는 회귀 테스트를 구성했습니다.",
+        "description": "디스크 이미지에서 삭제된 JPEG·PNG·PDF 파일을 복구하는 C++17 기반 포렌식 도구를 개발했습니다. 시그니처마다 이미지를 반복 탐색하는 비용을 줄이기 위해 Aho–Corasick 알고리즘으로 여러 패턴을 한 번의 순차 스캔으로 찾고, 파일 구조와 PNG CRC·PDF 교차 참조를 검사해 후보를 검증했습니다. 또한 NTFS 메타데이터로 조각난 파일과 희소 영역까지 처리했으며, 손상·잘림 파일과 버퍼 경계에 걸친 시그니처를 재현하는 회귀 테스트를 구성했습니다.",
         "stack": ["C++17", "Linux", "CMake", "Python"],
         "github": "https://github.com/kmwook03/FILE-EdoTensei"
       },
@@ -239,7 +255,7 @@
         "category": "Linux Kernel",
         "screenshot": "images/kernel-lab.png",
         "screenshotAlt": "Linux Kernel Deep Dive",
-        "description": "Linux 커널의 자원 관리와 이벤트 처리 방식이 성능에 미치는 영향을 분석하는 실험 프로젝트를 진행했습니다. eBPF와 XDP를 활용해 WSL2와 Raspberry Pi 5에서 스케줄러·페이지 폴트·네트워크·인터럽트 동작을 관측하는 실험을 구성했습니다. 이를 통해 메모리 정책과 하드웨어 자원의 차이에 따른 성능 변화를 비교·분석했습니다.",
+        "description": "Linux 커널의 자원 관리와 이벤트 처리 방식을 분석하는 실험 프로젝트를 진행했습니다. eBPF와 XDP로 WSL2와 Raspberry Pi 5에서 스케줄러·페이지 폴트·네트워크·인터럽트 동작을 관측했습니다. 이를 바탕으로 메모리 정책과 하드웨어 자원 차이에 따른 성능 변화를 비교했습니다.",
         "stack": ["C", "Python", "Linux", "eBPF", "XDP"],
         "github": "https://github.com/kmwook03/kernel-deep-dive"
       }
@@ -257,6 +273,11 @@
         "pages": "1258–1261",
         "description": "한글 입출력과 GNU 텍스트 편집기, 머꼬 인터프리터를 갖춘 교육용 운영체제 Mowkow OS를 제안했습니다. 머꼬의 내장 함수만으로 부트로더 기계어를 생성하고, SHA-256 해시 비교로 생성 결과의 일치를 확인해 한글 기반 시스템 프로그래밍의 가능성을 검증했습니다.",
         "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12992377"
+      }
+    ],
+    "awards": [
+      {
+        "title": "2026 PNU AI·PS Challenge 우수상"
       }
     ]
   }
@@ -495,6 +516,21 @@
       if (art) article.append(art);
       else article.classList.add('project-text-only');
       document.getElementById('publication-list').append(article);
+    });
+    (profile.awards || []).forEach(award => {
+      const item = element('li', 'award');
+      const title = typeof award === 'string' ? award : (award.title || '');
+      const head = element('div', 'award-head');
+      head.append(element('span', 'award-title', title));
+      if (typeof award === 'object' && award) {
+        const meta = [award.issuer, award.date].filter(Boolean).join(' · ');
+        if (meta) head.append(element('span', 'award-meta', meta));
+      }
+      item.append(head);
+      if (typeof award === 'object' && award && award.description) {
+        item.append(element('p', 'award-desc', award.description));
+      }
+      document.getElementById('award-list').append(item);
     });
   </script>
 </body>
