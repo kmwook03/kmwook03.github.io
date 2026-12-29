@@ -226,7 +226,7 @@
         "name": "머꼬 OS",
         "category": "Operating System",
         "screenshot": "images/MowkowOS64.png",
-        "screenshotAlt": "Mowkow OS 64비트판 실행 화면",
+        "screenshotAlt": "Mowkow OS 64비트판 창 모드에서 한글 셸로 머꼬와 MicroPython을 실행한 화면",
         "description": "한글 입출력과 GUI로 운영체제 원리를 학습하는 교육용 운영체제 머꼬 OS를 개발했습니다. 『OS 구조와 원리』 기반 32비트 커널을 x86-64와 Raspberry Pi 5용 AArch64로 확장한 뒤, 프로세스 격리·ELF64 실행, ext2 기반 VFS, lwIP 소켓을 도입해 UNIX-like 구조로 전환했습니다. 다중 콘솔에서 로그인 세션과 파이프·작업 제어를 지원하는 한글 셸을 구현하고, MicroPython·머꼬와 mlibc 기반 BusyBox·GNU nano를 사용자 영역에서 구동했습니다.",
         "stack": ["C", "Assembly", "QEMU", "MicroPython", "mlibc", "lwIP"],
         "github": "https://github.com/kmwook03/Mowkow-OS-64"
@@ -246,7 +246,7 @@
         "category": "System Software",
         "screenshot": "images/file-edo.png",
         "screenshotAlt": "FILE-EdoTensei로 테스트 디스크 이미지에서 JPEG·PNG·PDF 파일을 복구하고 세 파일의 SHA-256 해시가 원본과 일치하는지 확인한 터미널 출력",
-        "description": "디스크 이미지에서 삭제된 JPEG·PNG·PDF 파일을 복구하는 C++17 기반 포렌식 도구를 개발했습니다. 시그니처마다 이미지를 반복 탐색하는 비용을 줄이기 위해 Aho–Corasick 알고리즘으로 여러 패턴을 한 번의 순차 스캔으로 찾고, 파일 구조와 PNG CRC·PDF 교차 참조를 검사해 후보를 검증했습니다. 또한 NTFS 메타데이터로 조각난 파일과 희소 영역까지 처리했으며, 손상·잘림 파일과 버퍼 경계에 걸친 시그니처를 재현하는 회귀 테스트를 구성했습니다.",
+        "description": "디스크 이미지에서 JPEG·PNG·PDF·ZIP/ZIP64와 Office·HWPX 문서를 복구하는 C++17 포렌식 도구를 개발했습니다. MBR·UEFI GPT 파티션의 NTFS·FAT32·exFAT 메타데이터 해석과 단일 패스 Aho–Corasick raw 카빙, 두 조각 ZIP 재조립, 포맷별 구조·CRC 검증을 결합했습니다. 원자적 파일 저장과 스트리밍 JSON Lines 보고서, 메모리·예산 상한을 구현해 32 GB 워크로드에서 422.5 MiB/s·최대 RSS 8.3 MiB를 기록했습니다.",
         "stack": ["C++17", "Linux", "CMake", "Python"],
         "github": "https://github.com/kmwook03/FILE-EdoTensei"
       },
